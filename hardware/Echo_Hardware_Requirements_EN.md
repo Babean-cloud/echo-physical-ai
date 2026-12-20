@@ -1,4 +1,6 @@
 # Echo | Hardware requirements
+
+> **Early design brief.** The live demo used a speaker and amplifier for melody repetition. The piezo circuit and key sorting tests below describe the prototype and design goals.
 18 Dec 2026  •  SO-101 music challenge  •  Prototype handoff
 
 ## 01  Build one working key first
