@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html><html lang="zh"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Echo · 扬声器试音 (MiniArm)</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f5;color:#123547;max-width:980px;margin:28px auto;padding:0 20px;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}h1{font-size:30px;margin:4px 0}header{color:#087b73;font-weight:700;letter-spacing:2px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}.ws-badge{font-size:13px;padding:4px 10px;border-radius:999px;letter-spacing:0;font-weight:600}.ws-off{background:#fde2e2;color:#a61b1b}.ws-on{background:#d7f5e8;color:#0b6b45}button,select,input{font:inherit;border:1px solid #b4c9c9;border-radius:8px;padding:8px 13px;background:white;color:inherit;cursor:pointer;margin:4px 2px}button.primary{background:#087b73;color:white}main{background:#123547;color:white;padding:22px;border-radius:14px;margin:14px 0}.lit{background:#e8ae46;color:#123547}.tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:14px 0}.tiles div{padding:14px 2px;border:1px solid #57808c;text-align:center;border-radius:9px;font-weight:700}small{display:block;font-size:13px;font-weight:400}#notes,#result{font-size:20px;overflow-wrap:anywhere}#result{font-weight:bold;color:#087b73}#log{max-height:200px;overflow:auto;white-space:pre-wrap;background:#fff;border:1px solid #d5e0e0;border-radius:8px;padding:10px}p{margin:8px 0}hr{border:0;border-top:1px solid #b4c9c9}select{max-width:95%}@media(max-width:600px){.tiles{grid-template-columns:repeat(4,1fr)}}
+</style>
+<header>
+  <span>ECHO &nbsp; / &nbsp; MINIARM AUDIO BRIDGE</span>
+  <span id="wsBadge" class="ws-badge ws-off">● 未连接 Python Bench (ws://127.0.0.1:8765)</span>
+</header>
+<h1>扬声器试音 · 4096-FFT 奇次谐波抗人声版</h1>
+<p>用 <b>4096 点 FFT + 逐频点底噪扣除 + 实测基频追锁 3f/5f</b>：既解决 <b>C5 频偏/强 5f 漏检</b> 与 <b>E5 断触</b>，又强拒赛场人声和拍手。选外接麦 → 点「开始 / 切换输入」→ 安静 2 秒。</p>
+<div>
+  <select id="input"><option value="">系统默认麦克风</option></select>
+  <button id="start" class="primary">开始 / 切换输入</button>
+  <button id="stop">停止</button>
+  <button id="cal">重测底噪</button>
+  <input id="wsUrl" value="ws://127.0.0.1:8765" size="22" title="Python WebSocket 地址">
+  <button id="wsBtn">连接 WS</button>
+</div>
+<p><label><input type="checkbox" id="strict" checked>开启抗人声奇次谐波锁（推荐默认开启：要求基频 + 3f 或 5f 锐峰同现）</label> <small>如某颗按键谐波极弱再取消勾选。</small></p>
+<main><div id="status">首次授权后检查设备名，外接麦请选「麦克风」而非「麦克风阵列」。</div><div class="tiles" id="tiles"></div><div id="meter">—</div></main>
+<button id="clear">清空本段</button><button id="remember">记住人弹的旋律</button><button id="scan">按蛇形试音并核对</button><button id="reset">全部重置</button>
+<p>当前听到</p><div id="notes">—</div><hr><p id="goal">未记录目标</p><div id="result">单音测试可直接看上方音序。</div><pre id="log"></pre>
+<script id="dsp">
+const F=[523.25,587.33,659.25,698.46,783.99,880.00,987.77,1046.50], N=['C5','D5','E5','F5','G5','A5','B5','C6'];
+function makeFFT(n){
+ const rev=new Uint32Array(n),wr=new Float32Array(n/2),wi=new Float32Array(n/2);
+ const bits=Math.log2(n)|0;
+ for(let i=0;i<n;i++){let x=i,y=0;for(let b=0;b<bits;b++){y=(y<<1)|(x&1);x>>=1}rev[i]=y}
+ for(let i=0;i<n/2;i++){const a=-2*Math.PI*i/n;wr[i]=Math.cos(a);wi[i]=Math.sin(a)}
+ const re=new Float32Array(n),im=new Float32Array(n);
+ return function(sig,win){
+   for(let i=0;i<n;i++){re[rev[i]]=sig[i]*win[i];im[rev[i]]=0}
+   for(let len=2;len<=n;len<<=1){
+     const half=len>>1,step=n/len;
+     for(let i=0;i<n;i+=len){
+       for(let j=0;j<half;j++){
+         const k=j*step,tr=re[i+j+half]*wr[k]-im[i+j+half]*wi[k],ti=re[i+j+half]*wi[k]+im[i+j+half]*wr[k];
+         re[i+j+half]=re[i+j]-tr;im[i+j+half]=im[i+j]-ti;re[i+j]+=tr;im[i+j]+=ti;
+       }
+     }
+   }
+   const mag=new Float32Array(n/2);
+   for(let i=0;i<n/2;i++)mag[i]=Math.hypot(re[i],im[i])*4/n;
+   return mag;
+ };
+}
+function detector(sr,onNote){
+ const n=4096,hop=512,df=sr/n,buf=new Float32Array(n),frameSig=new Float32Array(n);
+ const win=Float32Array.from(buf,(_,i)=>.5-.5*Math.cos(2*Math.PI*i/(n-1)));
+ const fft=makeFFT(n),half=n/2;
+ const bLo=Math.max(2,Math.floor(460/df)),bHi=Math.min(half-4,Math.ceil(5600/df));
+ let pos=0,count=0,cal=160,bgSum=new Float32Array(half),bgMax=new Float32Array(half),floor=new Float32Array(half).fill(.0003);
+ let latched=false,latchedIdx=-1,quiet=0,last=-1,stable=0,lastFireT=-9,info={};
+ function bandEnergy(net,cBin,r){
+   let s=0;const a=Math.max(1,cBin-r),b=Math.min(half-2,cBin+r);
+   for(let i=a;i<=b;i++)s+=net[i]*net[i];
+   return Math.sqrt(s);
+ }
+ function peakIn(net,fLo,fHi){
+   const a=Math.max(2,Math.floor(fLo/df)),b=Math.min(half-3,Math.ceil(fHi/df));
+   let best=-1,bv=0;
+   // Only accept a true local peak inside [a,b] so adjacent semitones (E5/F5) never steal each other's skirt!
+   for(let i=a;i<=b;i++){
+     if(net[i]>bv&&net[i]>=net[i-1]&&net[i]>=net[i+1]){bv=net[i];best=i}
+   }
+   if(best<0)return {bin:a,val:0,freq:(fLo+fHi)*.5,e:0};
+   const l=net[best-1],m=net[best],r=net[best+1],den=l-2*m+r;
+   const delta=(den<-1e-9)?Math.max(-.5,Math.min(.5,.5*(l-r)/den)):0;
+   return {bin:best,val:bv,freq:(best+delta)*df,e:bandEnergy(net,best,1)};
+ }
+ function localSkirt(net,b){
+   let s=0,c=0;
+   for(let d=4;d<=7;d++){
+     if(b-d>=2){s+=net[b-d];c++}
+     if(b+d<half-2){s+=net[b+d];c++}
+   }
+   return c?s/c:0;
+ }
+ function frame(){
+   let pow=0,clip=0;
+   for(let i=0;i<n;i++){const v=buf[(i+pos)%n];frameSig[i]=v;pow+=v*v;if(Math.abs(v)>.98)clip++}
+   const rms=Math.sqrt(pow/n),mag=fft(frameSig,win);
+   if(cal>0){
+     for(let i=0;i<half;i++){bgSum[i]+=mag[i];if(mag[i]>bgMax[i])bgMax[i]=mag[i]}
+     cal--;
+     if(!cal){for(let i=0;i<half;i++)floor[i]=Math.max(.00025,(bgSum[i]/160)*1.15+bgMax[i]*.12)}
+     info={cal,idx:-1,db:Math.round(20*Math.log10(rms+1e-7)),margin:0,clip:false,pair:false,ratio:0,topHz:'—'};
+     return;
+   }
+   // Per-bin spectral subtraction (cleans steady 660Hz PC hum & ambient noise!)
+   const net=new Float32Array(half);
+   let bandPow=0,topB1=bLo,topV1=0,topB2=bLo,topV2=0;
+   for(let i=bLo;i<=bHi;i++){
+     const v=Math.max(0,mag[i]-floor[i]);
+     net[i]=v;bandPow+=v*v;
+     if(v>topV1){topV2=topV1;topB2=topB1;topV1=v;topB1=i}
+     else if(v>topV2&&Math.abs(i-topB1)>3){topV2=v;topB2=i}
+   }
+   const bandRms=Math.sqrt(bandPow);
+   const p1s=F.map(f=>peakIn(net,f*.977,f*1.023));
+   const maxE1=Math.max(...p1s.map(p=>p.e));
+   const maxE1NoC6=Math.max(...p1s.slice(0,7).map(p=>p.e));
+   const scores=F.map((f,k)=>{
+     const p1=p1s[k];
+     const refMaxE1=(k===0)?maxE1NoC6:maxE1;
+     if(p1.val<=0||p1.e<.0006||p1.e<refMaxE1*.45)return {sc:0,pair:false,sharp:0};
+     const sk1=localSkirt(net,p1.bin);
+     const sharp1=p1.val/(sk1+.0003);
+     if(sharp1<2.4)return {sc:0,pair:false,sharp:sharp1};
+     // Track 3f & 5f around ACTUAL measured f1 (handles detuned C5/D5/E5 buzzers!)
+     const f1=p1.freq;
+     const p2=peakIn(net,2*f1*.985,2*f1*1.015);
+     const p3=peakIn(net,3*f1*.982,3*f1*1.018);
+     const p5=peakIn(net,5*f1*.982,5*f1*1.018);
+     const sharp3=p3.val/(localSkirt(net,p3.bin)+.0003);
+     const sharp5=p5.val/(localSkirt(net,p5.bin)+.0003);
+     const ok3=p3.e>.08*bandRms&&p3.val>floor[p3.bin]*1.5&&sharp3>2.4;
+     const ok5=p5.e>.08*bandRms&&p5.val>floor[p5.bin]*1.5&&sharp5>2.4;
+     // C5-only: also credit 7f (~3663Hz) speaker resonance without touching D5..C6
+     let ok7=false,e7=0;
+     if(k===0){
+       const p7=peakIn(net,7*f1*.982,7*f1*1.018);
+       const sharp7=p7.val/(localSkirt(net,p7.bin)+.0003);
+       ok7=p7.e>.08*bandRms&&p7.val>floor[p7.bin]*1.5&&sharp7>2.4;
+       if(ok7)e7=p7.e;
+     }
+     const hasOdd=ok3||ok5||ok7;
+     if(!hasOdd&&(p1.val<floor[p1.bin]*1.8||p1.e<.05*bandRms))return {sc:0,pair:false,sharp:sharp1};
+     if(hasOdd&&p1.e<(k===0?.012:.018)*bandRms)return {sc:0,pair:false,sharp:sharp1};
+     // Reject human voice / vowel harmonics where even 2f dominates over odd harmonics
+     const voiceLike=p2.e>.45*Math.max(p1.e,p3.e,p5.e,e7)&&!(ok5||ok7);
+     const sc=Math.hypot(p1.e,ok3?p3.e:0,ok5?p5.e:0,e7);
+     if(voiceLike&&!hasOdd)return {sc:0,pair:false,sharp:sharp1};
+     return {sc,pair:hasOdd&&!voiceLike,sharp:sharp1,flr:floor[p1.bin]};
+   });
+   let idx=0,amp=0,second=0;
+   for(let k=0;k<8;k++){
+     if(scores[k].sc>amp){second=amp;amp=scores[k].sc;idx=k}
+     else if(scores[k].sc>second){second=scores[k].sc}
+   }
+   const ratio=bandRms>1e-6?amp/bandRms:0;
+   const minRatio=(idx===0&&scores[0].pair)?.40:.52;
+   const valid=bandRms>.0022&&amp>second*1.75&&ratio>minRatio&&clip<n*.02;
+   const topHz=topV1>.001?(Math.round(topB1*df)+'Hz'+(topV2>.001?' / '+Math.round(topB2*df)+'Hz':'')):'—';
+   info={cal:0,idx:valid?idx:-1,db:Math.round(20*Math.log10(rms+1e-7)),margin:valid?Math.round(20*Math.log10(amp/(scores[idx].flr+1e-7))):0,clip:clip>=n*.02,pair:valid&&scores[idx].pair,ratio:Math.round(ratio*100),topHz};
+   if(!valid){
+     stable=0;
+     if(++quiet>=10){latched=false;latchedIdx=-1}
+     return;
+   }
+   quiet=0;
+   // Allow immediate switch if a DIFFERENT note is cleanly held, but require full quiet before re-firing SAME note (kills E5 double-trigger!)
+   if(idx===last)stable++;else{last=idx;stable=1}
+   const nowT=count/sr;
+   if(stable>=5&&(!latched||idx!==latchedIdx)&&(nowT-lastFireT>.16||idx!==latchedIdx)){
+     latched=true;latchedIdx=idx;lastFireT=nowT;onNote(idx,nowT,info);
+   }
+ }
+ return {push(a){for(let v of a){buf[pos]=v;pos=(pos+1)%n;count++;if(count>=n&&count%hop===0)frame()}return info},
+ calibrate(){cal=160;bgSum.fill(0);bgMax.fill(0);latched=false;latchedIdx=-1;stable=0;quiet=0;last=-1}};
+}
+function plan(notes,goal){
+ if(notes.length!==8||new Set(notes).size!==8)return null;
+ let map=[];[1,2,3,4,8,7,6,5].forEach((k,i)=>map[notes[i]]=k);return goal.map(j=>map[j])
+}
+</script>
+<script>
+const $=id=>document.getElementById(id);
+let audio,stream,proc,src,d,notes=[],goal=[],ws=null,wsTimer=null;
+$('tiles').innerHTML=N.map((v,i)=>'<div>'+v+'<small>'+F[i]+' Hz</small></div>').join('');
+
+function setWsBadge(ok,txt){
+  const b=$('wsBadge');b.className='ws-badge '+(ok?'ws-on':'ws-off');b.textContent=txt;
+}
+function connectWS(){
+  if(wsTimer){clearTimeout(wsTimer);wsTimer=null}
+  if(ws){try{ws.close()}catch(e){}ws=null}
+  const url=$('wsUrl').value.trim();
+  try{
+    ws=new WebSocket(url);
+    ws.onopen=()=>setWsBadge(true,'● 已连接 Python Bench ('+url+')');
+    ws.onclose=()=>{setWsBadge(false,'● 未连接 Python Bench ('+url+') — 自动重连中');wsTimer=setTimeout(connectWS,2000)};
+    ws.onerror=()=>{try{ws.close()}catch(e){}};
+  }catch(e){setWsBadge(false,'● WS 地址无效');}
+}
+$('wsBtn').onclick=connectWS;
+connectWS();
+
+
+function clear(){notes=[];$('notes').textContent='—';$('log').textContent='';$('result').textContent='等待新一轮试音'}
+function note(i,t,info){
+ if($('strict').checked&&!info.pair)return;
+ notes.push(i);$('notes').textContent=notes.map(j=>N[j]).join(' · ');
+ const sent=(ws&&ws.readyState===1);
+ if(sent){ws.send(JSON.stringify({type:'note',note:N[i],idx:i,t_dsp:t,margin_db:info.margin,ts:Date.now()/1000}))}
+ $('log').textContent=t.toFixed(2)+' s   '+N[i]+'    +'+info.margin+' dB'+(sent?'   [->WS]':'')+'\n'+$('log').textContent;
+}
+function stop(){
+ if(proc){proc.onaudioprocess=null;proc.disconnect();proc=null}
+ if(src){src.disconnect();src=null}if(stream)stream.getTracks().forEach(v=>v.stop());
+ if(audio)audio.close();audio=null;d=null;
+ $('status').textContent='已停止';$('meter').textContent='—';[...$('tiles').children].forEach(e=>e.className='')
+}
+$('start').onclick=async()=>{
+ stop();try{
+  let dev=$('input').value; audio=new AudioContext();await audio.resume();
+  stream=await navigator.mediaDevices.getUserMedia({audio:{...(dev?{deviceId:{exact:dev}}:{}),echoCancellation:false,autoGainControl:false,noiseSuppression:false,channelCount:1}});
+  let tr=stream.getAudioTracks()[0];$('status').textContent=tr.label;
+  let devices=(await navigator.mediaDevices.enumerateDevices()).filter(v=>v.kind==='audioinput');
+  $('input').replaceChildren(...devices.map(v=>new Option(v.label||'Mic',v.deviceId)));$('input').value=tr.getSettings().deviceId;
+  d=detector(audio.sampleRate,note);src=audio.createMediaStreamSource(stream);
+  proc=audio.createScriptProcessor(2048,1,1);proc.onaudioprocess=e=>{
+    let q=d.push(e.inputBuffer.getChannelData(0));if(q.cal===undefined)return;
+    if($('strict').checked&&!q.pair&&q.idx>=0)q={...q,idx:-1};
+    $('meter').textContent=q.cal?'测量底噪中，先别按键…':q.db+' dBFS  ·  主峰 '+(q.topHz||'—')+'  ·  '+(q.clip?'可能削波，请降增益':q.idx<0?'等待清晰单音':N[q.idx]+(q.pair?'  ·  奇次谐波锁定':'  ·  仅基频')+'  ·  纯度 '+q.ratio+'%  ·  +'+q.margin+' dB');
+    [...$('tiles').children].forEach((e,j)=>e.className=(!q.cal&&q.idx===j)?'lit':'')
+  };src.connect(proc);proc.connect(audio.destination)
+ }catch(e){stop();$('status').textContent=e.message+'。请用桌面 Chrome / Edge 授权麦克风。'}
+};
+$('stop').onclick=stop;$('cal').onclick=()=>{if(d)d.calibrate()};$('clear').onclick=clear;
+$('remember').onclick=()=>{if(!notes.length)return;goal=notes.slice();$('goal').textContent='目标 '+goal.map(i=>N[i]).join(' ');clear()};
+$('scan').onclick=()=>{let r=plan(notes,goal);$('result').textContent=!r?'需恰好八个不同音。清空后重新试音。':!goal.length?'八音齐全。先记录人的旋律可核对复奏。':'离线核对键序  '+r.join(' → ')};
+$('reset').onclick=()=>{goal=[];clear();$('goal').textContent='未记录目标'};
+</script></html>

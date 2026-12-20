@@ -1,0 +1,66 @@
+{
+  "arm": "host6-robot1-arm1",
+  "camera": "host6_arm10_wrist",
+  "obs_z_mm": 90.0,
+  "jaw_yaw_degrees": 180.0,
+  "u_star_norm": [
+    0.5,
+    0.4691
+  ],
+  "W_u2x_mm_per_norm": [
+    [
+      -260.9,
+      4.92
+    ],
+    [
+      4.19,
+      191.9
+    ]
+  ],
+  "blue_hsv_lo": [
+    90,
+    75,
+    35
+  ],
+  "blue_hsv_hi": [
+    135,
+    255,
+    255
+  ],
+  "yellow_hsv_lo": [
+    16,
+    95,
+    95
+  ],
+  "yellow_hsv_hi": [
+    40,
+    255,
+    255
+  ],
+  "z_press_mm": 17.5,
+  "z_hover_mm": 38.0,
+  "z_grip_mm": 25.5,
+  "z_place_mm": 26.0,
+  "z_clear_mm": 72.0,
+  "grip_open_release": 0.55,
+  "u_star_green_norm": [
+    0.47106250000000005,
+    0.5187777777777778
+  ],
+  "grasp_angle_min_deg": 0.5,
+  "grasp_angle_max_deg": 7.0,
+  "u_star_green_65": [
+    0.4982,
+    0.5826
+  ],
+  "W_u2x_65": [
+    [
+      -191.4,
+      -12.1
+    ],
+    [
+      -11.5,
+      191.7
+    ]
+  ]
+}

@@ -1,0 +1,5 @@
+hebbian-rua>=0.3.0
+openai>=1.60.0
+numpy>=1.24.0
+opencv-python-headless>=4.9.0
+websockets>=13.0

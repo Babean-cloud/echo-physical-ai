@@ -1,0 +1,27 @@
+# Secrets & API keys (NEVER commit)
+.env
+*.env
+*_api_key
+.openai_api_key
+.deepseek_api_key
+credentials.json
+
+# Python & caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Transient debug captures & logs
+*.log
+agent/out/*.jpg
+agent/out/*.png
+!assets/**
+!hardware/cad/*.png
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
