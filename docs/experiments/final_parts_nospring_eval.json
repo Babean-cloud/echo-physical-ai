@@ -1,0 +1,319 @@
+{
+  "no_spring_press": [
+    {
+      "label": "nospring_44.7g_mu055",
+      "mu": 0.55,
+      "mass_g": 44.7,
+      "depths": [
+        32.3,
+        32.3,
+        32.3,
+        32.3,
+        32.6,
+        32.6,
+        32.6,
+        32.6
+      ],
+      "offcenter_hits": "8/8",
+      "offcenter_bad": [],
+      "songs": [
+        {
+          "song_id": "ode_to_joy",
+          "title_zh": "欢乐颂",
+          "t_beat_s": 1.8,
+          "t_start": 21.8,
+          "t_end": 48.12,
+          "elapsed": 26.321,
+          "ioi_mae_s": 0.02,
+          "ioi_max_err_s": 0.08,
+          "bad": [],
+          "ok": true
+        }
+      ],
+      "drift": {
+        "mean_drift_mm": 0.13,
+        "max_drift_mm": 0.28,
+        "max_tilt_deg": 0.41,
+        "per_key_mm": {
+          "pad0": 0.17,
+          "pad1": 0.28,
+          "pad2": 0.21,
+          "pad3": 0.08,
+          "pad4": 0.05,
+          "pad5": 0.0,
+          "pad6": 0.16,
+          "pad7": 0.08
+        }
+      }
+    },
+    {
+      "label": "nospring_40.0g_mu055",
+      "mu": 0.55,
+      "mass_g": 40.0,
+      "depths": [
+        32.0,
+        32.0,
+        32.0,
+        32.0,
+        32.6,
+        32.6,
+        32.6,
+        32.6
+      ],
+      "offcenter_hits": "8/8",
+      "offcenter_bad": [],
+      "songs": [
+        {
+          "song_id": "ode_to_joy",
+          "title_zh": "欢乐颂",
+          "t_beat_s": 1.8,
+          "t_start": 21.68,
+          "t_end": 48.08,
+          "elapsed": 26.362,
+          "ioi_mae_s": 0.026,
+          "ioi_max_err_s": 0.06,
+          "bad": [],
+          "ok": true
+        }
+      ],
+      "drift": {
+        "mean_drift_mm": 0.14,
+        "max_drift_mm": 0.29,
+        "max_tilt_deg": 0.37,
+        "per_key_mm": {
+          "pad0": 0.21,
+          "pad1": 0.29,
+          "pad2": 0.22,
+          "pad3": 0.09,
+          "pad4": 0.05,
+          "pad5": 0.0,
+          "pad6": 0.18,
+          "pad7": 0.1
+        }
+      }
+    }
+  ],
+  "sort_isolation": [
+    {
+      "label": "sort_nospring_44.7g_mu075_peel0",
+      "mu": 0.75,
+      "mass_g": 44.7,
+      "peel_n": 0.0,
+      "t_sort_s": 93.6,
+      "sort_bad": [
+        "foot0,foot0",
+        "foot1-foot6,foot6-lid7",
+        "foot2-foot5,foot6-lid7",
+        "foot2-foot6",
+        "foot5,foot5,foot6-lid7",
+        "foot5,foot6-lid7"
+      ],
+      "scale_ok": false,
+      "scale_bad": [
+        "foot1-foot6",
+        "foot4-foot6",
+        "foot4-foot6,foot6,foot6",
+        "foot6",
+        "foot6,foot6",
+        "foot6-foot7,foot6,foot6"
+      ],
+      "final_slot_of_body": [
+        1,
+        3,
+        0,
+        2,
+        6,
+        4,
+        7,
+        5
+      ],
+      "marks": [
+        {
+          "tag": "scan",
+          "t_start": 8.16,
+          "t_end": 21.96,
+          "ok": true
+        },
+        {
+          "tag": "T1:4->9(E5)",
+          "t_start": 24.96,
+          "t_end": 31.32
+        },
+        {
+          "tag": "T2:2->4(F5)",
+          "t_start": 31.32,
+          "t_end": 39.44
+        },
+        {
+          "tag": "T3:1->2(D5)",
+          "t_start": 39.44,
+          "t_end": 47.16
+        },
+        {
+          "tag": "T4:3->1(C5)",
+          "t_start": 47.16,
+          "t_end": 54.88
+        },
+        {
+          "tag": "T5:9->3(E5)",
+          "t_start": 54.88,
+          "t_end": 62.88
+        },
+        {
+          "tag": "T6:8->10(B5)",
+          "t_start": 62.88,
+          "t_end": 69.8
+        },
+        {
+          "tag": "T7:7->8(G5)",
+          "t_start": 69.8,
+          "t_end": 76.76
+        },
+        {
+          "tag": "T8:5->7(A5)",
+          "t_start": 76.76,
+          "t_end": 84.28
+        },
+        {
+          "tag": "T9:6->5(C6)",
+          "t_start": 84.28,
+          "t_end": 91.08
+        },
+        {
+          "tag": "T10:10->6(B5)",
+          "t_start": 91.08,
+          "t_end": 99.04
+        },
+        {
+          "tag": "verify_scale",
+          "t_start": 101.52,
+          "t_end": 115.56,
+          "ok": false
+        }
+      ],
+      "drift": {
+        "mean_drift_mm": 41.78,
+        "max_drift_mm": 154.36,
+        "max_tilt_deg": 59.48,
+        "per_key_mm": {
+          "pad0": 10.04,
+          "pad1": 4.43,
+          "pad2": 6.45,
+          "pad3": 127.83,
+          "pad4": 5.86,
+          "pad5": 9.93,
+          "pad6": 15.28,
+          "pad7": 154.36
+        }
+      }
+    },
+    {
+      "label": "sort_nospring_40.0g_mu075_peel0",
+      "mu": 0.75,
+      "mass_g": 40.0,
+      "peel_n": 0.0,
+      "t_sort_s": 93.36,
+      "sort_bad": [
+        "foot0,foot0",
+        "foot2-foot5,foot6-lid7",
+        "foot6-foot7",
+        "foot6-foot7,foot6-lid7",
+        "foot6-foot7,foot6-lid7,foot6",
+        "foot6-foot7,foot6-lid7,foot6,foot6"
+      ],
+      "scale_ok": false,
+      "scale_bad": [
+        "foot6-foot7"
+      ],
+      "final_slot_of_body": [
+        1,
+        3,
+        0,
+        2,
+        6,
+        4,
+        7,
+        5
+      ],
+      "marks": [
+        {
+          "tag": "scan",
+          "t_start": 8.28,
+          "t_end": 22.08,
+          "ok": true
+        },
+        {
+          "tag": "T1:4->9(E5)",
+          "t_start": 25.08,
+          "t_end": 31.44
+        },
+        {
+          "tag": "T2:2->4(F5)",
+          "t_start": 31.44,
+          "t_end": 39.52
+        },
+        {
+          "tag": "T3:1->2(D5)",
+          "t_start": 39.52,
+          "t_end": 47.2
+        },
+        {
+          "tag": "T4:3->1(C5)",
+          "t_start": 47.2,
+          "t_end": 54.92
+        },
+        {
+          "tag": "T5:9->3(E5)",
+          "t_start": 54.92,
+          "t_end": 62.96
+        },
+        {
+          "tag": "T6:8->10(B5)",
+          "t_start": 62.96,
+          "t_end": 69.84
+        },
+        {
+          "tag": "T7:7->8(G5)",
+          "t_start": 69.84,
+          "t_end": 76.84
+        },
+        {
+          "tag": "T8:5->7(A5)",
+          "t_start": 76.84,
+          "t_end": 84.36
+        },
+        {
+          "tag": "T9:6->5(C6)",
+          "t_start": 84.36,
+          "t_end": 91.16
+        },
+        {
+          "tag": "T10:10->6(B5)",
+          "t_start": 91.16,
+          "t_end": 98.92
+        },
+        {
+          "tag": "verify_scale",
+          "t_start": 101.4,
+          "t_end": 115.44,
+          "ok": false
+        }
+      ],
+      "drift": {
+        "mean_drift_mm": 43.78,
+        "max_drift_mm": 170.18,
+        "max_tilt_deg": 48.22,
+        "per_key_mm": {
+          "pad0": 10.48,
+          "pad1": 5.0,
+          "pad2": 6.36,
+          "pad3": 122.21,
+          "pad4": 8.69,
+          "pad5": 9.68,
+          "pad6": 17.66,
+          "pad7": 170.18
+        }
+      }
+    }
+  ]
+}

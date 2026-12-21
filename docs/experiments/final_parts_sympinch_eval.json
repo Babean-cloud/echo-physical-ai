@@ -1,0 +1,109 @@
+[
+  {
+    "label": "sympinch_goldilocks_44.7g_mu075_peel0",
+    "mu": 0.75,
+    "mass_g": 44.7,
+    "peel_n": 0.0,
+    "u_pick": -4.0,
+    "t_sort_s": 97.36,
+    "sort_bad": [
+      "foot0,foot0",
+      "foot6-foot7,foot6,foot6",
+      "foot6-foot7,foot6-foot7,foot6-foot7,foot6-foot7,foot6-lid7,foot6-lid7,foot6-lid7,foot6-lid7",
+      "foot6-foot7,foot6-lid7",
+      "foot6-foot7,foot6-lid7,foot6",
+      "foot6-foot7,foot6-lid7,foot6,foot6"
+    ],
+    "scale_ok": false,
+    "scale_bad": [],
+    "final_slot_of_body": [
+      1,
+      3,
+      0,
+      2,
+      6,
+      4,
+      7,
+      5
+    ],
+    "marks": [
+      {
+        "tag": "scan",
+        "t_start": 8.56,
+        "t_end": 22.32,
+        "ok": true
+      },
+      {
+        "tag": "T1:4->9(E5)",
+        "t_start": 25.48,
+        "t_end": 32.28
+      },
+      {
+        "tag": "T2:2->4(F5)",
+        "t_start": 32.28,
+        "t_end": 40.72
+      },
+      {
+        "tag": "T3:1->2(D5)",
+        "t_start": 40.72,
+        "t_end": 48.72
+      },
+      {
+        "tag": "T4:3->1(C5)",
+        "t_start": 48.72,
+        "t_end": 56.84
+      },
+      {
+        "tag": "T5:9->3(E5)",
+        "t_start": 56.84,
+        "t_end": 65.16
+      },
+      {
+        "tag": "T6:8->10(B5)",
+        "t_start": 65.16,
+        "t_end": 72.48
+      },
+      {
+        "tag": "T7:7->8(G5)",
+        "t_start": 72.48,
+        "t_end": 79.76
+      },
+      {
+        "tag": "T8:5->7(A5)",
+        "t_start": 79.76,
+        "t_end": 87.64
+      },
+      {
+        "tag": "T9:6->5(C6)",
+        "t_start": 87.64,
+        "t_end": 94.8
+      },
+      {
+        "tag": "T10:10->6(B5)",
+        "t_start": 94.8,
+        "t_end": 103.0
+      },
+      {
+        "tag": "verify_scale",
+        "t_start": 105.6,
+        "t_end": 119.68,
+        "ok": false
+      }
+    ],
+    "drift": {
+      "mean_drift_mm": 26.5,
+      "max_drift_mm": 168.98,
+      "max_tilt_deg": 45.09,
+      "per_key_mm": {
+        "pad0": 8.69,
+        "pad1": 3.67,
+        "pad2": 3.13,
+        "pad3": 6.42,
+        "pad4": 2.66,
+        "pad5": 4.19,
+        "pad6": 14.22,
+        "pad7": 168.98
+      }
+    }
+  }
+]

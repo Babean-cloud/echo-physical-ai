@@ -2,7 +2,9 @@
 
 Play a short melody on eight 3D-printed keys. Echo listens through a microphone, then a real SO-101 arm presses the keys to repeat the notes.
 
-**Hackathon result · Repeat** — We demonstrated melody playback on the physical instrument at the Hebbian Robotics × OpenAI Physical AI Hackathon in Singapore. The keys stayed in place during playback.
+**🥈 2nd Place · Hebbian Robotics × OpenAI Physical AI Hackathon · Singapore**
+
+In the live demo, Echo repeated a human melody on the physical instrument. The eight keys stayed in place throughout playback.
 
 **[Watch the Echo demo on YouTube](https://youtu.be/br95QYRnXW0)**
 
@@ -19,6 +21,12 @@ Play a short melody on eight 3D-printed keys. Echo listens through a microphone,
 1. **Listen.** A microphone picks up the speaker output. The [browser pitch detector](audio/EchoMic_Speaker.html) uses a 4096-point FFT and odd harmonics to identify notes from C5 through C6. It sends note events to Python over WebSocket.
 2. **Find the keys.** The wrist-camera code detects green key tops. The controller combines the calibrated positions with a note-to-key map. The physical layout must still match that map.
 3. **Play back.** The Python controller translates the note sequence into hover, press and lift movements, then submits them through [RUA](https://github.com/Hebbian-Robotics/rua). The OpenAI Responses API integration lets a model request musical tools. Local code handles pitch detection and motion timing.
+
+## Before the live demo
+
+[Experiment archive](docs/experiments/) · [Simulated melodies](docs/experiments/melodies.mp4) · [Simulated sorting at 2×](docs/experiments/sorting-2x.mp4)
+
+We tested four ideas before choosing Echo. In MuJoCo, we also explored whether the arm could rearrange wired keys. A key that stayed put during a press could tip during release. On the competition arm we demonstrated Repeat only.
 
 ## Future work
 

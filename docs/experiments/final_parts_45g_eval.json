@@ -1,0 +1,281 @@
+{
+  "cad": "Final_parts (Dec 19, H=33.80mm, low CoM=9.31mm)",
+  "press_sweep": [],
+  "melodies_45g": {
+    "label": "nominal_clay_mu055_44.7g_3songs",
+    "mu": 0.55,
+    "mass_g": 44.7,
+    "depths": [
+      32.0,
+      32.0,
+      32.0,
+      32.0,
+      32.6,
+      32.6,
+      32.6,
+      32.6
+    ],
+    "offcenter_hits": "8/8",
+    "offcenter_bad": [],
+    "songs": [
+      {
+        "song_id": "ode_to_joy",
+        "title_zh": "欢乐颂",
+        "t_beat_s": 1.8,
+        "t_start": 21.68,
+        "t_end": 48.04,
+        "elapsed": 26.362,
+        "ioi_mae_s": 0.037,
+        "ioi_max_err_s": 0.08,
+        "bad": [],
+        "ok": true
+      },
+      {
+        "song_id": "frere_jacques",
+        "title_zh": "两只老虎",
+        "t_beat_s": 1.8,
+        "t_start": 49.2,
+        "t_end": 75.48,
+        "elapsed": 26.282,
+        "ioi_mae_s": 0.142,
+        "ioi_max_err_s": 0.56,
+        "bad": [],
+        "ok": true
+      },
+      {
+        "song_id": "london_bridge",
+        "title_zh": "伦敦桥垮下来",
+        "t_beat_s": 1.7,
+        "t_start": 76.04,
+        "t_end": 101.12,
+        "elapsed": 25.081,
+        "ioi_mae_s": 0.117,
+        "ioi_max_err_s": 0.32,
+        "bad": [],
+        "ok": true
+      }
+    ],
+    "drift": {
+      "mean_drift_mm": 0.45,
+      "max_drift_mm": 0.81,
+      "max_tilt_deg": 0.46,
+      "per_key_mm": {
+        "pad0": 0.56,
+        "pad1": 0.64,
+        "pad2": 0.81,
+        "pad3": 0.55,
+        "pad4": 0.08,
+        "pad5": 0.0,
+        "pad6": 0.37,
+        "pad7": 0.56
+      }
+    }
+  },
+  "sort_runs": [
+    {
+      "label": "sort_44.7g_mu055_peel25gf",
+      "mu": 0.55,
+      "mass_g": 44.7,
+      "peel_n": 0.25,
+      "t_sort_s": 93.44,
+      "sort_bad": [],
+      "scale_ok": true,
+      "scale_bad": [],
+      "final_slot_of_body": [
+        1,
+        3,
+        0,
+        2,
+        6,
+        4,
+        7,
+        5
+      ],
+      "marks": [
+        {
+          "tag": "scan",
+          "t_start": 8.44,
+          "t_end": 22.24,
+          "ok": true
+        },
+        {
+          "tag": "T1:4->9(E5)",
+          "t_start": 25.28,
+          "t_end": 31.64
+        },
+        {
+          "tag": "T2:2->4(F5)",
+          "t_start": 31.64,
+          "t_end": 39.72
+        },
+        {
+          "tag": "T3:1->2(D5)",
+          "t_start": 39.72,
+          "t_end": 47.44
+        },
+        {
+          "tag": "T4:3->1(C5)",
+          "t_start": 47.44,
+          "t_end": 55.16
+        },
+        {
+          "tag": "T5:9->3(E5)",
+          "t_start": 55.16,
+          "t_end": 63.12
+        },
+        {
+          "tag": "T6:8->10(B5)",
+          "t_start": 63.12,
+          "t_end": 70.04
+        },
+        {
+          "tag": "T7:7->8(G5)",
+          "t_start": 70.04,
+          "t_end": 77.04
+        },
+        {
+          "tag": "T8:5->7(A5)",
+          "t_start": 77.04,
+          "t_end": 84.56
+        },
+        {
+          "tag": "T9:6->5(C6)",
+          "t_start": 84.56,
+          "t_end": 91.32
+        },
+        {
+          "tag": "T10:10->6(B5)",
+          "t_start": 91.32,
+          "t_end": 99.16
+        },
+        {
+          "tag": "verify_scale",
+          "t_start": 101.6,
+          "t_end": 115.68,
+          "ok": true
+        }
+      ],
+      "drift": {
+        "mean_drift_mm": 2.05,
+        "max_drift_mm": 5.67,
+        "max_tilt_deg": 14.35,
+        "per_key_mm": {
+          "pad0": 4.13,
+          "pad1": 1.14,
+          "pad2": 0.64,
+          "pad3": 5.67,
+          "pad4": 0.5,
+          "pad5": 1.1,
+          "pad6": 1.31,
+          "pad7": 1.88
+        }
+      }
+    },
+    {
+      "label": "sort_40.0g_mu075_peel25gf",
+      "mu": 0.75,
+      "mass_g": 40.0,
+      "peel_n": 0.25,
+      "t_sort_s": 93.64,
+      "sort_bad": [
+        "foot2-foot5,foot6-foot7",
+        "foot6,foot6,foot6,foot6",
+        "foot6-foot7",
+        "foot6-foot7,foot6",
+        "foot6-foot7,foot6-lid7",
+        "foot6-foot7,foot6-lid7,foot6"
+      ],
+      "scale_ok": false,
+      "scale_bad": [],
+      "final_slot_of_body": [
+        1,
+        3,
+        0,
+        2,
+        6,
+        4,
+        7,
+        5
+      ],
+      "marks": [
+        {
+          "tag": "scan",
+          "t_start": 8.12,
+          "t_end": 21.92,
+          "ok": true
+        },
+        {
+          "tag": "T1:4->9(E5)",
+          "t_start": 24.92,
+          "t_end": 31.28
+        },
+        {
+          "tag": "T2:2->4(F5)",
+          "t_start": 31.28,
+          "t_end": 39.4
+        },
+        {
+          "tag": "T3:1->2(D5)",
+          "t_start": 39.4,
+          "t_end": 47.12
+        },
+        {
+          "tag": "T4:3->1(C5)",
+          "t_start": 47.12,
+          "t_end": 54.84
+        },
+        {
+          "tag": "T5:9->3(E5)",
+          "t_start": 54.84,
+          "t_end": 62.88
+        },
+        {
+          "tag": "T6:8->10(B5)",
+          "t_start": 62.88,
+          "t_end": 69.8
+        },
+        {
+          "tag": "T7:7->8(G5)",
+          "t_start": 69.8,
+          "t_end": 76.76
+        },
+        {
+          "tag": "T8:5->7(A5)",
+          "t_start": 76.76,
+          "t_end": 84.32
+        },
+        {
+          "tag": "T9:6->5(C6)",
+          "t_start": 84.32,
+          "t_end": 91.08
+        },
+        {
+          "tag": "T10:10->6(B5)",
+          "t_start": 91.08,
+          "t_end": 99.04
+        },
+        {
+          "tag": "verify_scale",
+          "t_start": 101.48,
+          "t_end": 115.56,
+          "ok": false
+        }
+      ],
+      "drift": {
+        "mean_drift_mm": 41.79,
+        "max_drift_mm": 168.85,
+        "max_tilt_deg": 43.4,
+        "per_key_mm": {
+          "pad0": 11.08,
+          "pad1": 4.49,
+          "pad2": 4.52,
+          "pad3": 120.41,
+          "pad4": 8.76,
+          "pad5": 8.88,
+          "pad6": 7.34,
+          "pad7": 168.85
+        }
+      }
+    }
+  ]
+}
